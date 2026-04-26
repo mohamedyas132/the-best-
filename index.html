@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teh Best | خبراء تنظيف التكييفات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1F3A; --blue: #1565C0; --sky: #1E88E5; --ice: #E3F2FD;
+      --gold: #C9A84C; --gold-light: #F5D98B; --white: #FFFFFF;
+      --gray-50: #F8FAFC; --gray-100: #EEF2F7; --gray-300: #CBD5E1;
+      --gray-500: #64748B; --gray-700: #334155; --text: #0F2540;
+      --shadow-sm: 0 2px 12px rgba(11,31,58,.08);
+      --shadow-md: 0 8px 32px rgba(11,31,58,.12);
+      --shadow-lg: 0 20px 60px rgba(11,31,58,.16);
+      --radius: 16px; --radius-sm: 10px;
+      --transition: all .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Tajawal',sans-serif; color:var(--text); background:var(--white); overflow-x:hidden; direction:rtl; }
+    ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:var(--gray-100)} ::-webkit-scrollbar-thumb{background:var(--sky);border-radius:3px}
+
+    /* NAV */
+    #navbar { position:fixed;top:0;right:0;left:0;z-index:1000;padding:0 5%;height:80px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:var(--transition); }
+    #navbar.scrolled{background:rgba(11,31,58,.96);backdrop-filter:blur(16px);box-shadow:0 2px 24px rgba(11,31,58,.3);height:68px}
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo-crown{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--navy);box-shadow:0 4px 16px rgba(201,168,76,.4);transition:var(--transition)}
+    .nav-logo:hover .logo-crown{transform:rotate(-5deg) scale(1.05)}
+    .logo-text{display:flex;flex-direction:column;line-height:1}
+    .logo-en{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;color:var(--white);letter-spacing:.5px}
+    .logo-sub{font-size:11px;color:var(--gold);font-weight:500;letter-spacing:1px}
+    .nav-menu{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-menu a{text-decoration:none;color:rgba(255,255,255,.85);font-size:14px;font-weight:500;position:relative;padding-bottom:4px;transition:var(--transition)}
+    .nav-menu a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold);transition:var(--transition)}
+    .nav-menu a:hover{color:var(--white)} .nav-menu a:hover::after{width:100%}
+    .nav-cta{background:linear-gradient(135deg,var(--gold),#D4A843)!important;color:var(--navy)!important;padding:10px 20px!important;border-radius:50px!important;font-weight:700!important;font-size:13px!important;box-shadow:0 4px 16px rgba(201,168,76,.35);transition:var(--transition)!important}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.5)} .nav-cta::after{display:none!important}
+    .hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;background:none;border:none;padding:8px}
+    .hamburger span{display:block;width:26px;height:2.5px;background:var(--white);border-radius:2px;transition:var(--transition)}
+
+    /* HERO */
+    #hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,31,58,.92) 0%,rgba(21,101,192,.7) 60%,rgba(11,31,58,.85) 100%),url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=80') center/cover no-repeat}
+    .hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .particle{position:absolute;border-radius:50%;background:rgba(255,255,255,.06);animation:float linear infinite}
+    @keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+    .hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:100px 5% 0}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);border-radius:50px;padding:8px 20px;color:var(--gold-light);font-size:13px;font-weight:600;margin-bottom:28px;backdrop-filter:blur(8px);animation:fadeInDown .8s ease both}
+    .hero-badge i{color:var(--gold)}
+    .hero-title{font-family:'Cairo',sans-serif;font-size:clamp(38px,6vw,78px);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:10px;animation:fadeInDown .8s .15s ease both}
+    .hero-title .accent{background:linear-gradient(90deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-subtitle{font-size:clamp(15px,2vw,20px);color:rgba(255,255,255,.8);max-width:580px;line-height:1.8;margin-bottom:40px;font-weight:300;animation:fadeInDown .8s .3s ease both}
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;animation:fadeInDown .8s .45s ease both}
+    .btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),#D4A843);color:var(--navy);padding:15px 34px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 32px rgba(201,168,76,.45);transition:var(--transition);border:none;cursor:pointer}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(201,168,76,.55)}
+    .btn-outline{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);color:var(--white);padding:14px 34px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:var(--transition)}
+    .btn-outline:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+    .hero-stats{display:flex;gap:36px;margin-top:60px;flex-wrap:wrap;animation:fadeInUp .8s .6s ease both}
+    .stat{display:flex;flex-direction:column}
+    .stat-num{font-family:'Cairo',sans-serif;font-size:34px;font-weight:900;color:var(--white);line-height:1}
+    .stat-num span{color:var(--gold)}
+    .stat-label{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+    .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:12px;animation:bounce 2s infinite}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+    .scroll-dot{width:2px;height:34px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);border-radius:1px}
+
+    /* SHARED */
+    section{padding:90px 5%}
+    .section-header{text-align:center;margin-bottom:56px}
+    .section-tag{display:inline-flex;align-items:center;gap:6px;background:var(--ice);color:var(--sky);padding:6px 18px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:14px}
+    .section-title{font-family:'Cairo',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:12px}
+    .section-title .gold{color:var(--gold)}
+    .section-desc{color:var(--gray-500);font-size:15px;line-height:1.8;max-width:540px;margin:0 auto}
+    .container{max-width:1200px;margin:0 auto}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+    .reveal-left.visible{opacity:1;transform:translateX(0)}
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+    /* SERVICES */
+    #services{background:var(--gray-50)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+    .service-card{background:var(--white);border-radius:var(--radius);padding:32px 24px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);transition:var(--transition);position:relative;overflow:hidden;cursor:default}
+    .service-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--sky));transform:scaleX(0);transform-origin:right;transition:var(--transition)}
+    .service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:transparent}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{width:60px;height:60px;background:var(--ice);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--sky);margin-bottom:20px;transition:var(--transition)}
+    .service-card:hover .service-icon{background:var(--blue);color:var(--white);transform:scale(1.1) rotate(-5deg)}
+    .service-title{font-family:'Cairo',sans-serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .service-desc{color:var(--gray-500);font-size:14px;line-height:1.8}
+    .service-link{display:inline-flex;align-items:center;gap:6px;color:var(--sky);font-size:13px;font-weight:600;margin-top:16px;text-decoration:none;transition:var(--transition)}
+    .service-link:hover{color:var(--blue)} .service-link:hover i{transform:translateX(-4px)}
+    .service-link i{transition:var(--transition)}
+
+    /* WHY */
+    #why{background:linear-gradient(135deg,var(--navy),#0D2A50);position:relative;overflow:hidden}
+    #why::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(30,136,229,.15),transparent 70%)}
+    #why .section-title{color:var(--white)} #why .section-desc{color:rgba(255,255,255,.6)} #why .section-tag{background:rgba(255,255,255,.1);color:var(--gold)}
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .why-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px 24px;transition:var(--transition)}
+    .why-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px)}
+    .why-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#D4A843);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--navy);margin-bottom:16px}
+    .why-title{font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:8px}
+    .why-desc{color:rgba(255,255,255,.55);font-size:14px;line-height:1.8}
+
+    /* OFFERS */
+    #offers{background:linear-gradient(135deg,#0B1F3A,#0D2A50);position:relative;overflow:hidden}
+    #offers::before{content:'';position:absolute;top:-30%;left:-20%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.12),transparent 70%)}
+    #offers .section-title{color:var(--white)} #offers .section-desc{color:rgba(255,255,255,.6)} #offers .section-tag{background:rgba(201,168,76,.15);color:var(--gold)}
+    .offers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;position:relative;z-index:1}
+    .offer-card{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.25);border-radius:var(--radius);padding:34px 26px;position:relative;overflow:hidden;transition:var(--transition)}
+    .offer-card:hover{background:rgba(255,255,255,.09);transform:translateY(-5px);border-color:rgba(201,168,76,.5)}
+    .offer-card::after{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+    .offer-emoji{font-size:38px;margin-bottom:14px;display:block}
+    .offer-title{font-family:'Cairo',sans-serif;font-size:20px;font-weight:900;color:var(--gold);margin-bottom:10px}
+    .offer-desc{color:rgba(255,255,255,.7);font-size:14px;line-height:1.8;margin-bottom:22px}
+    .offer-price{display:inline-flex;align-items:baseline;gap:6px;font-family:'Cairo',sans-serif;margin-bottom:22px}
+    .offer-price .from{font-size:13px;color:rgba(255,255,255,.5)}
+    .offer-price .num{font-size:44px;font-weight:900;color:var(--white)}
+    .offer-price .cur{font-size:17px;color:var(--gold);font-weight:700}
+    .offer-badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,#EF4444,#DC2626);color:var(--white);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700}
+    .btn-offer{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#D4A843);color:var(--navy);padding:13px 26px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(201,168,76,.4);transition:var(--transition);border:none;cursor:pointer;font-family:'Tajawal',sans-serif;width:100%;justify-content:center}
+    .btn-offer:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,.55)}
+
+    /* PROCESS */
+    #process{background:var(--white)}
+    .process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;position:relative}
+    .process-steps::before{content:'';position:absolute;top:36px;right:10%;left:10%;height:2px;background:linear-gradient(90deg,var(--gray-100),var(--sky),var(--gray-100))}
+    .step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative}
+    .step-num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--blue));display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-size:24px;font-weight:900;color:var(--white);margin-bottom:22px;position:relative;z-index:1;box-shadow:0 8px 24px rgba(30,136,229,.35);transition:var(--transition)}
+    .step:hover .step-num{transform:scale(1.1)}
+    .step-title{font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .step-desc{color:var(--gray-500);font-size:13px;line-height:1.7}
+
+    /* PRICING */
+    #pricing{background:var(--gray-50)}
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
+    .price-card{background:var(--white);border-radius:var(--radius);padding:36px 28px;border:1.5px solid var(--gray-100);box-shadow:var(--shadow-sm);transition:var(--transition);position:relative;overflow:hidden}
+    .price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+    .price-card.featured{background:linear-gradient(160deg,var(--navy),#0D2A50);border-color:var(--gold);box-shadow:0 16px 60px rgba(11,31,58,.3);transform:scale(1.04)}
+    .price-card.featured:hover{transform:scale(1.04) translateY(-6px)}
+    .featured-badge{position:absolute;top:16px;left:16px;background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--navy);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700}
+    .plan-name{font-family:'Cairo',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:5px}
+    .price-card.featured .plan-name{color:var(--white)}
+    .plan-desc{color:var(--gray-500);font-size:13px;margin-bottom:24px}
+    .price-card.featured .plan-desc{color:rgba(255,255,255,.55)}
+    .plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:24px}
+    .price-num{font-family:'Cairo',sans-serif;font-size:44px;font-weight:900;color:var(--blue);line-height:1}
+    .price-card.featured .price-num{color:var(--gold)}
+    .price-currency{font-size:18px;font-weight:700;color:var(--gray-500)}
+    .price-card.featured .price-currency{color:rgba(255,255,255,.5)}
+    .price-period{font-size:13px;color:var(--gray-500)}
+    .price-card.featured .price-period{color:rgba(255,255,255,.4)}
+    .plan-features{list-style:none;margin-bottom:28px}
+    .plan-features li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:14px;color:var(--gray-700)}
+    .price-card.featured .plan-features li{border-bottom-color:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+    .plan-features li:last-child{border:none}
+    .plan-features i{color:var(--sky);font-size:15px}
+    .price-card.featured .plan-features i{color:var(--gold)}
+    .btn-plan{display:block;text-align:center;padding:12px 24px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;transition:var(--transition);cursor:pointer;border:none;font-family:'Tajawal',sans-serif}
+    .btn-plan-outline{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+    .btn-plan-outline:hover{background:var(--blue);color:var(--white)}
+    .btn-plan-gold{background:linear-gradient(135deg,var(--gold),#D4A843);color:var(--navy);box-shadow:0 8px 24px rgba(201,168,76,.4)}
+    .btn-plan-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,.5)}
+
+    /* TESTIMONIALS */
+    #testimonials{background:var(--white)}
+    .testimonials-summary{display:flex;align-items:center;justify-content:center;gap:28px;background:var(--gray-50);border-radius:var(--radius);padding:26px 36px;margin-bottom:44px;flex-wrap:wrap}
+    .ts-stat{text-align:center}
+    .ts-num{font-family:'Cairo',sans-serif;font-size:34px;font-weight:900;color:var(--blue);line-height:1}
+    .ts-label{font-size:13px;color:var(--gray-500);margin-top:4px}
+    .ts-divider{width:1px;height:48px;background:var(--gray-100)}
+    .ts-stars-big{font-size:26px;color:#F59E0B}
+    .slider-wrap{position:relative;overflow:hidden}
+    .slider-track{display:flex;gap:22px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    .testimonial-card{min-width:calc(33.333% - 15px);background:var(--gray-50);border-radius:var(--radius);padding:28px;border:1px solid var(--gray-100);flex-shrink:0;transition:var(--transition)}
+    .testimonial-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);background:var(--white)}
+    .quote-icon{font-size:26px;color:var(--ice);margin-bottom:12px}
+    .testimonial-text{color:var(--gray-700);font-size:14px;line-height:1.9;margin-bottom:20px;font-style:italic}
+    .testimonial-footer{display:flex;align-items:center;gap:12px}
+    .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--blue));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--white);font-weight:700;font-family:'Cairo',sans-serif;flex-shrink:0}
+    .reviewer-name{font-weight:700;color:var(--navy);font-size:14px}
+    .stars{color:#F59E0B;font-size:13px;margin-top:3px}
+    .slider-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:32px}
+    .slider-btn{width:42px;height:42px;border-radius:50%;background:var(--white);border:1.5px solid var(--gray-300);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);font-size:15px;transition:var(--transition);box-shadow:var(--shadow-sm)}
+    .slider-btn:hover{background:var(--blue);color:var(--white);border-color:var(--blue)}
+    .slider-dots{display:flex;gap:7px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--gray-300);cursor:pointer;transition:var(--transition)}
+    .dot.active{background:var(--blue);width:22px;border-radius:4px}
+
+    /* BLOG */
+    #blog{background:var(--gray-50)}
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+    .blog-card{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);transition:var(--transition)}
+    .blog-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .blog-img{height:175px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .blog-img .blog-icon{font-size:60px;opacity:.3;color:var(--white)}
+    .blog-tag{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);color:var(--white);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600}
+    .blog-body{padding:24px}
+    .blog-title{font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:9px;line-height:1.4}
+    .blog-excerpt{color:var(--gray-500);font-size:13px;line-height:1.8;margin-bottom:16px}
+    .blog-footer{display:flex;align-items:center;justify-content:space-between}
+    .blog-meta{color:var(--gray-500);font-size:12px;display:flex;align-items:center;gap:5px}
+    .blog-read{color:var(--sky);font-size:13px;font-weight:600;text-decoration:none;transition:var(--transition);display:flex;align-items:center;gap:4px}
+    .blog-read:hover{color:var(--blue)} .blog-read i{transition:var(--transition)} .blog-read:hover i{transform:translateX(-4px)}
+
+    /* BOOKING */
+    #booking{background:linear-gradient(135deg,#0B1F3A,#0D2A50);position:relative;overflow:hidden}
+    #booking::after{content:'';position:absolute;bottom:-50%;left:-20%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.1),transparent 70%)}
+    #booking .section-title{color:var(--white)} #booking .section-desc{color:rgba(255,255,255,.6)} #booking .section-tag{background:rgba(201,168,76,.15);color:var(--gold)}
+    .booking-form{max-width:780px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:40px;backdrop-filter:blur(16px);position:relative;z-index:1}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .form-group{display:flex;flex-direction:column;gap:7px} .form-group.full{grid-column:1/-1}
+    .form-label{color:rgba(255,255,255,.8);font-size:13px;font-weight:600}
+    .form-input,.form-select,.form-textarea{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:12px 15px;color:var(--white);font-family:'Tajawal',sans-serif;font-size:14px;transition:var(--transition);outline:none}
+    .form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,.3)}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(201,168,76,.15)}
+    .form-select{cursor:pointer} .form-select option{background:var(--navy);color:var(--white)}
+    .form-textarea{min-height:105px;resize:vertical}
+    .form-submit{width:100%;margin-top:6px;padding:15px;background:linear-gradient(135deg,var(--gold),#D4A843);color:var(--navy);border:none;border-radius:50px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 32px rgba(201,168,76,.4);transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:10px}
+    .form-submit:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,.55)}
+
+    /* CONTACT */
+    #contact{background:var(--gray-50)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+    .contact-info{display:flex;flex-direction:column;gap:18px}
+    .contact-item{display:flex;align-items:flex-start;gap:14px;background:var(--white);border-radius:var(--radius);padding:20px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);transition:var(--transition)}
+    .contact-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+    .contact-icon{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--sky)}
+    .contact-label{font-size:12px;color:var(--gray-500);margin-bottom:3px}
+    .contact-value{font-size:14px;font-weight:700;color:var(--navy)}
+    .whatsapp-btn{display:flex;align-items:center;gap:12px;background:#25D366;color:var(--white);padding:14px 24px;border-radius:50px;text-decoration:none;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(37,211,102,.3);transition:var(--transition);justify-content:center}
+    .whatsapp-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(37,211,102,.45)}
+    .map-container{border-radius:var(--radius);overflow:hidden;height:360px;border:2px solid var(--gray-100);box-shadow:var(--shadow-md)}
+    .map-container iframe{width:100%;height:100%;border:none}
+
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,.7);padding:52px 5% 20px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+    .footer-brand .nav-logo{margin-bottom:12px;display:inline-flex}
+    .footer-tagline{font-size:13px;line-height:1.8;color:rgba(255,255,255,.5);max-width:240px;margin-bottom:16px}
+    .social-links{display:flex;gap:8px;flex-wrap:wrap}
+    .social-link{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;transition:var(--transition)}
+    .social-link:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-2px)}
+    .footer-col-title{font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:16px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .footer-links a{text-decoration:none;color:rgba(255,255,255,.5);font-size:13px;transition:var(--transition);display:flex;align-items:center;gap:6px}
+    .footer-links a:hover{color:var(--gold);padding-right:4px} .footer-links a i{font-size:10px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:13px;color:rgba(255,255,255,.35)} .footer-copy a{color:var(--gold);text-decoration:none}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:28px;left:28px;background:linear-gradient(135deg,#10B981,#059669);color:white;padding:14px 20px;border-radius:14px;font-weight:600;font-size:14px;box-shadow:0 8px 32px rgba(16,185,129,.4);z-index:9999;display:flex;align-items:center;gap:10px;transform:translateY(120px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+    .toast.show{transform:translateY(0);opacity:1}
+
+    /* MOBILE MENU */
+    .mobile-menu{position:fixed;inset:0;z-index:999;background:rgba(11,31,58,.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:var(--transition)}
+    .mobile-menu.open{opacity:1;pointer-events:all}
+    .mobile-menu a{font-family:'Cairo',sans-serif;font-size:24px;font-weight:700;color:var(--white);text-decoration:none;transition:var(--transition)}
+    .mobile-menu a:hover{color:var(--gold)}
+    .mobile-close{position:absolute;top:20px;left:20px;background:rgba(255,255,255,.1);border:none;color:var(--white);width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.testimonial-card{min-width:calc(50% - 11px)}}
+    @media(max-width:768px){section{padding:64px 5%}.nav-menu{display:none}.hamburger{display:flex}.process-steps::before{display:none}.process-steps{gap:26px}.booking-form{padding:24px 16px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.footer-grid{grid-template-columns:1fr;gap:22px}.price-card.featured{transform:scale(1)}.hero-stats{gap:18px}.testimonial-card{min-width:100%}.testimonials-summary{gap:16px;padding:18px}.ts-divider{display:none}}
+    @media(max-width:480px){.hero-actions{flex-direction:column}.btn-primary,.btn-outline{width:100%;justify-content:center}.footer-bottom{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-crown"><i class="fas fa-crown"></i></div>
+    <div class="logo-text">
+      <span class="logo-en">Teh Best</span>
+      <span class="logo-sub">AC CLEANING</span>
+    </div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#offers">العروض</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#blog">نصائح</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="#booking" class="nav-cta"><i class="fas fa-calendar-check"></i> احجز الآن</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#services" onclick="toggleMenu()">خدماتنا</a>
+  <a href="#offers" onclick="toggleMenu()">العروض</a>
+  <a href="#pricing" onclick="toggleMenu()">الأسعار</a>
+  <a href="#testimonials" onclick="toggleMenu()">آراء العملاء</a>
+  <a href="#blog" onclick="toggleMenu()">نصائح</a>
+  <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+  <a href="#booking" onclick="toggleMenu()" style="color:var(--gold)">احجز الآن</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content container">
+    <div class="hero-badge"><i class="fas fa-crown"></i> الخبراء الأوائل في تنظيف التكييفات</div>
+    <h1 class="hero-title">هواء <span class="accent">نقي</span><br>تكييف يعمل<br><span class="accent">بكفاءة قصوى</span></h1>
+    <p class="hero-subtitle">نقدم خدمات تنظيف وصيانة التكييفات باحترافية عالية وتقنيات حديثة. نضمن لك هواء أنقى، فاتورة كهرباء أقل، وراحة بال تامة.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary"><i class="fas fa-calendar-check"></i> احجز خدمتك الآن</a>
+      <a href="#services" class="btn-outline"><i class="fas fa-play-circle"></i> استكشف خدماتنا</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">+<span>5000</span></div><div class="stat-label">عميل سعيد</div></div>
+      <div class="stat"><div class="stat-num">+<span>8</span></div><div class="stat-label">سنوات خبرة</div></div>
+      <div class="stat"><div class="stat-num"><span>100</span>%</div><div class="stat-label">ضمان الجودة</div></div>
+      <div class="stat"><div class="stat-num">24/<span>7</span></div><div class="stat-label">خدمة متاحة</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-dot"></div><span>اسحب للأسفل</span></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-wind"></i> خدماتنا</div>
+      <h2 class="section-title reveal">خدمات متكاملة لـ <span class="gold">تكييفك</span></h2>
+      <p class="section-desc reveal">من التنظيف إلى الصيانة والتركيب، نقدم حلولاً شاملة بأعلى معايير الجودة</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="fas fa-spray-can-sparkles"></i></div><div class="service-title">تنظيف التكييفات</div><p class="service-desc">تنظيف شامل وعميق للفلاتر والكويلات وصواني الصرف باستخدام مواد آمنة ومعتمدة تضمن هواء نقياً وصحياً.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+      <div class="service-card reveal" style="transition-delay:.1s"><div class="service-icon"><i class="fas fa-screwdriver-wrench"></i></div><div class="service-title">الصيانة الدورية</div><p class="service-desc">فحص شامل لجميع مكونات الجهاز، تعبئة الغاز، فحص الضغط، وضمان عمل تكييفك بأعلى كفاءة طوال العام.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+      <div class="service-card reveal" style="transition-delay:.2s"><div class="service-icon"><i class="fas fa-plug-circle-bolt"></i></div><div class="service-title">تركيب التكييفات</div><p class="service-desc">تركيب احترافي لجميع أنواع وأحجام التكييفات مع ضمان التركيب الصحيح والآمن وفق أعلى المعايير الفنية.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+      <div class="service-card reveal" style="transition-delay:.3s"><div class="service-icon"><i class="fas fa-triangle-exclamation"></i></div><div class="service-title">إصلاح الأعطال</div><p class="service-desc">تشخيص دقيق وإصلاح سريع لجميع أعطال التكييفات مع توفير قطع الغيار الأصلية وضمان على الإصلاح.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+      <div class="service-card reveal" style="transition-delay:.4s"><div class="service-icon"><i class="fas fa-shield-halved"></i></div><div class="service-title">عقود الصيانة</div><p class="service-desc">اشترك في عقد صيانة سنوي واستمتع بزيارات منتظمة وأولوية في الاستجابة وخصومات حصرية على الخدمات.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+      <div class="service-card reveal" style="transition-delay:.5s"><div class="service-icon"><i class="fas fa-leaf"></i></div><div class="service-title">تعقيم وتطهير</div><p class="service-desc">خدمة تعقيم كاملة باستخدام مواد مضادة للبكتيريا والفطريات لضمان هواء صحي خالٍ من الملوثات.</p><a href="#booking" class="service-link">احجز الآن <i class="fas fa-arrow-left"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-crown"></i> تميزنا</div>
+      <h2 class="section-title reveal">لماذا يختار عملاؤنا <span class="gold">Teh Best</span>؟</h2>
+      <p class="section-desc reveal">نحن لا نقدم مجرد خدمة، نقدم تجربة استثنائية تستحق الثقة</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon"><i class="fas fa-user-shield"></i></div><div class="why-title">فنيون معتمدون ومدربون</div><p class="why-desc">فريقنا يمتلك خبرة واسعة في التعامل مع جميع ماركات وأنواع التكييفات بأعلى مستوى.</p></div>
+      <div class="why-card reveal" style="transition-delay:.1s"><div class="why-icon"><i class="fas fa-bolt"></i></div><div class="why-title">استجابة سريعة خلال ساعة</div><p class="why-desc">نلتزم بالوصول إليك خلال ساعة واحدة من استلام طلبك، لأن وقتك ثمين وراحتك أولويتنا.</p></div>
+      <div class="why-card reveal" style="transition-delay:.2s"><div class="why-icon"><i class="fas fa-certificate"></i></div><div class="why-title">ضمان شامل على الخدمة</div><p class="why-desc">نقدم ضماناً كاملاً على جميع خدماتنا. إذا لم تكن راضياً نعود مجاناً دون أي تساؤلات.</p></div>
+      <div class="why-card reveal" style="transition-delay:.3s"><div class="why-icon"><i class="fas fa-dollar-sign"></i></div><div class="why-title">أسعار شفافة وتنافسية</div><p class="why-desc">لا رسوم خفية ولا مفاجآت. تعرف على السعر الكامل قبل بدء أي عمل مع أفضل قيمة في السوق.</p></div>
+      <div class="why-card reveal" style="transition-delay:.4s"><div class="why-icon"><i class="fas fa-flask"></i></div><div class="why-title">مواد تنظيف آمنة ومعتمدة</div><p class="why-desc">نستخدم فقط المواد الآمنة على صحة أسرتك وبيئتك، معتمدة دولياً وفعّالة في إزالة الجراثيم.</p></div>
+      <div class="why-card reveal" style="transition-delay:.5s"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-title">دعم 24/7 على مدار الأسبوع</div><p class="why-desc">فريق خدمة العملاء متاح على مدار الساعة طوال أيام الأسبوع للرد على استفساراتك وجدولة مواعيدك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-fire"></i> عروض حصرية</div>
+      <h2 class="section-title reveal">عروض <span class="gold">لا تفوّتها</span></h2>
+      <p class="section-desc reveal">عروض محدودة الوقت بأسعار لا تُنافَس — احجز الآن قبل انتهاء العرض</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card reveal">
+        <div class="offer-badge">🔥 عرض محدود</div>
+        <span class="offer-emoji">❄️</span>
+        <div class="offer-title">تنظيف تكييف واحد</div>
+        <p class="offer-desc">تنظيف شامل وعميق للتكييف بما يشمل الفلاتر والكويلات والتعقيم الكامل — الهواء بيرجع نقي زي ما اشتريته</p>
+        <div class="offer-price"><span class="from">يبدأ من</span><span class="num">150</span><span class="cur">جنيه</span></div>
+        <button class="btn-offer" onclick="scrollToBooking()"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+      </div>
+      <div class="offer-card reveal" style="transition-delay:.15s">
+        <div class="offer-badge">⭐ الأوفر</div>
+        <span class="offer-emoji">💨</span>
+        <div class="offer-title">باقة 3 تكييفات</div>
+        <p class="offer-desc">نظّف 3 تكييفات بسعر مميز واستمتع بهواء نقي في كل غرف منزلك — تعقيم كامل ومواد آمنة على الأطفال</p>
+        <div class="offer-price"><span class="from">يبدأ من</span><span class="num">400</span><span class="cur">جنيه</span></div>
+        <button class="btn-offer" onclick="scrollToBooking()"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+      </div>
+      <div class="offer-card reveal" style="transition-delay:.3s">
+        <span class="offer-emoji">👑</span>
+        <div class="offer-title">الباقة الملكية</div>
+        <p class="offer-desc">تنظيف كامل للمنزل — أجهزة غير محدودة مع فحص شامل وتعبئة غاز وتقرير مفصّل لكل جهاز</p>
+        <div class="offer-price"><span class="from">يبدأ من</span><span class="num">799</span><span class="cur">جنيه</span></div>
+        <button class="btn-offer" onclick="scrollToBooking()"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-list-ol"></i> خطوات العمل</div>
+      <h2 class="section-title reveal">كيف <span class="gold">نعمل؟</span></h2>
+      <p class="section-desc reveal">عملية بسيطة وسريعة من الحجز حتى الانتهاء</p>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal"><div class="step-num">1</div><div class="step-title">اتصل أو احجز أونلاين</div><p class="step-desc">تواصل معنا عبر الهاتف أو واتساب أو نموذج الحجز وأخبرنا بنوع الخدمة المطلوبة.</p></div>
+      <div class="step reveal" style="transition-delay:.15s"><div class="step-num">2</div><div class="step-title">تأكيد الموعد والسعر</div><p class="step-desc">يتصل بك أحد ممثلينا لتأكيد الموعد المناسب وإعلامك بالسعر الكامل قبل الزيارة.</p></div>
+      <div class="step reveal" style="transition-delay:.3s"><div class="step-num">3</div><div class="step-title">زيارة الفني المتخصص</div><p class="step-desc">يصل فنينا المعتمد في الوقت المحدد مع جميع المعدات والمواد اللازمة لإتمام الخدمة.</p></div>
+      <div class="step reveal" style="transition-delay:.45s"><div class="step-num">4</div><div class="step-title">استمتع بهواء نقي نظيف</div><p class="step-desc">تفقد العمل المنجز وتمتع بهواء أنقى وتكييف أكثر كفاءة مع ضمان كامل على الخدمة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-tag"></i> الأسعار</div>
+      <h2 class="section-title reveal">باقات تناسب <span class="gold">احتياجاتك</span></h2>
+      <p class="section-desc reveal">اختر الباقة الأنسب لك مع ضمان الجودة والشفافية الكاملة</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-name">الباقة الأساسية</div>
+        <p class="plan-desc">مثالية للتكييف الواحد في المنزل</p>
+        <div class="plan-price"><div class="price-num">150</div><div><div class="price-currency">جنيه</div><div class="price-period">للجهاز الواحد</div></div></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> تنظيف الفلاتر الخارجية</li>
+          <li><i class="fas fa-check-circle"></i> تنظيف كويل التبريد</li>
+          <li><i class="fas fa-check-circle"></i> تنظيف صواني التقطير</li>
+          <li><i class="fas fa-check-circle"></i> فحص مستوى الغاز</li>
+          <li><i class="fas fa-times-circle" style="color:#CBD5E1"></i> تعقيم وتطهير</li>
+          <li><i class="fas fa-times-circle" style="color:#CBD5E1"></i> ضمان 3 أشهر</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="scrollToBooking()">احجز الآن</button>
+      </div>
+      <div class="price-card featured reveal" style="transition-delay:.15s">
+        <div class="featured-badge">⭐ الأكثر طلباً</div>
+        <div class="plan-name">الباقة المميزة</div>
+        <p class="plan-desc">الخيار الأمثل للمنازل والمكاتب</p>
+        <div class="plan-price"><div class="price-num">400</div><div><div class="price-currency">جنيه</div><div class="price-period">حتى 3 أجهزة</div></div></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> تنظيف شامل وعميق</li>
+          <li><i class="fas fa-check-circle"></i> تعقيم وتطهير كامل</li>
+          <li><i class="fas fa-check-circle"></i> فحص الغاز وإعادة التعبئة</li>
+          <li><i class="fas fa-check-circle"></i> فحص الأجزاء الكهربائية</li>
+          <li><i class="fas fa-check-circle"></i> تقرير حالة مفصل</li>
+          <li><i class="fas fa-check-circle"></i> ضمان 6 أشهر كاملة</li>
+        </ul>
+        <button class="btn-plan btn-plan-gold" onclick="scrollToBooking()">احجز الآن</button>
+      </div>
+      <div class="price-card reveal" style="transition-delay:.3s">
+        <div class="plan-name">الباقة الملكية</div>
+        <p class="plan-desc">خدمة VIP للفلل والشركات</p>
+        <div class="plan-price"><div class="price-num">799</div><div><div class="price-currency">جنيه</div><div class="price-period">غير محدود</div></div></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> كل خدمات الباقة المميزة</li>
+          <li><i class="fas fa-check-circle"></i> أولوية قصوى في الاستجابة</li>
+          <li><i class="fas fa-check-circle"></i> زيارتان مجانيتان للمتابعة</li>
+          <li><i class="fas fa-check-circle"></i> خصم 20% على الإصلاحات</li>
+          <li><i class="fas fa-check-circle"></i> عقد صيانة سنوي كامل</li>
+          <li><i class="fas fa-check-circle"></i> ضمان 12 شهراً كاملاً</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="scrollToBooking()">احجز الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-star"></i> آراء العملاء</div>
+      <h2 class="section-title reveal">ماذا يقول <span class="gold">عملاؤنا؟</span></h2>
+      <p class="section-desc reveal">25 تقييم حقيقي من عملاء راضين يتكلموا عن تجربتهم معانا</p>
+    </div>
+    <div class="testimonials-summary reveal">
+      <div class="ts-stat"><div class="ts-num">25+</div><div class="ts-label">تقييم حقيقي</div></div>
+      <div class="ts-divider"></div>
+      <div class="ts-stat"><div class="ts-stars-big">★★★★★</div><div class="ts-label">تقييم 5 نجوم</div></div>
+      <div class="ts-divider"></div>
+      <div class="ts-stat"><div class="ts-num">100%</div><div class="ts-label">رضا العملاء</div></div>
+      <div class="ts-divider"></div>
+      <div class="ts-stat"><div class="ts-num">5000+</div><div class="ts-label">عميل خدمناه</div></div>
+    </div>
+    <div class="slider-wrap reveal">
+      <div class="slider-track" id="sliderTrack">
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">بصراحة شغل محترم جدًا، التكييف رجع جديد كأنه لسه متشال من الكرتونة 👌</p><div class="testimonial-footer"><div class="avatar">أ</div><div><div class="reviewer-name">أحمد سامي</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">الناس دي فاهمة هي بتعمل إيه، سرعة في الشغل ونضافة عالية جدًا.</p><div class="testimonial-footer"><div class="avatar">م</div><div><div class="reviewer-name">محمد علي</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">خدمة ممتازة وسعر مناسب جدًا مقارنة بالشغل اللي اتعمل.</p><div class="testimonial-footer"><div class="avatar">م</div><div><div class="reviewer-name">محمود حسن</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">كنت فاكر التكييف بايظ، طلع محتاج تنظيف بس، فرق رهيب 👏</p><div class="testimonial-footer"><div class="avatar">ك</div><div><div class="reviewer-name">كريم أشرف</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">التعامل راقي جدًا والمواعيد مظبوطة، حاجة نادرة اليومين دول.</p><div class="testimonial-footer"><div class="avatar">ع</div><div><div class="reviewer-name">عبدالله طارق</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">الهواء بقى أنضف بكتير، واضح إنهم شغلهم احترافي.</p><div class="testimonial-footer"><div class="avatar">ي</div><div><div class="reviewer-name">يوسف خالد</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">جربتهم مرة وهكررها تاني، ناس محترمة جدًا.</p><div class="testimonial-footer"><div class="avatar">إ</div><div><div class="reviewer-name">إسلام أحمد</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">التكييف كان بيطلع ريحة وحشة، بعد التنضيف الموضوع انتهى تمامًا.</p><div class="testimonial-footer"><div class="avatar">ع</div><div><div class="reviewer-name">عمر ناصر</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">التيم كله محترف وسريع، خلصوا في وقت قياسي.</p><div class="testimonial-footer"><div class="avatar">م</div><div><div class="reviewer-name">مصطفى رجب</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">أنصح بيهم لأي حد عنده مشكلة في التكييف.</p><div class="testimonial-footer"><div class="avatar">ح</div><div><div class="reviewer-name">حسام الدين</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">فرق كبير في التبريد بعد التنضيف، واضح الخبرة 👌</p><div class="testimonial-footer"><div class="avatar">ع</div><div><div class="reviewer-name">علي فؤاد</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">سعرهم حلو جدًا مقارنة بالخدمة اللي بيقدموها.</p><div class="testimonial-footer"><div class="avatar">ش</div><div><div class="reviewer-name">شريف جمال</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">أحسن شركة جربتها لحد دلوقتي.</p><div class="testimonial-footer"><div class="avatar">خ</div><div><div class="reviewer-name">خالد يوسف</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">النضافة في الشغل حاجة تانية خالص 👏</p><div class="testimonial-footer"><div class="avatar">س</div><div><div class="reviewer-name">سامح إبراهيم</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">جيت متأخر شوية بس عوضوا بالشغل الممتاز.</p><div class="testimonial-footer"><div class="avatar">ه</div><div><div class="reviewer-name">هاني فتحي</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">التكييف بقى يبرد أسرع بكتير من الأول.</p><div class="testimonial-footer"><div class="avatar">ط</div><div><div class="reviewer-name">طارق السيد</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">تعامل محترم جدًا وخدمة فوق الممتاز.</p><div class="testimonial-footer"><div class="avatar">و</div><div><div class="reviewer-name">وائل محمود</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">الشغل كان نضيف ومن غير أي بهدلة في البيت.</p><div class="testimonial-footer"><div class="avatar">ع</div><div><div class="reviewer-name">عمرو زكي</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">ناس فاهمة شغلها كويس جدًا.</p><div class="testimonial-footer"><div class="avatar">و</div><div><div class="reviewer-name">وليد حسين</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">بصراحة تجربة ممتازة من أول مكالمة لحد ما خلصوا.</p><div class="testimonial-footer"><div class="avatar">أ</div><div><div class="reviewer-name">أحمد فوزي</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">التكييف رجع يشتغل بكفاءة عالية جدًا.</p><div class="testimonial-footer"><div class="avatar">م</div><div><div class="reviewer-name">محمد عبد الرحمن</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">ملتزمين جدًا بالمواعيد وده أهم حاجة بالنسبة لي.</p><div class="testimonial-footer"><div class="avatar">إ</div><div><div class="reviewer-name">إكرامي سعيد</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">فرق ملحوظ في استهلاك الكهرباء بعد التنضيف.</p><div class="testimonial-footer"><div class="avatar">ح</div><div><div class="reviewer-name">حسن مصطفى</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">شغل احترافي وأسعار مناسبة جدًا.</p><div class="testimonial-footer"><div class="avatar">ر</div><div><div class="reviewer-name">رامي صلاح</div><div class="stars">★★★★★</div></div></div></div>
+        <div class="testimonial-card"><div class="quote-icon"><i class="fas fa-quote-right"></i></div><p class="testimonial-text">أنصح أي حد يجربهم ومش هيندم 👍</p><div class="testimonial-footer"><div class="avatar">أ</div><div><div class="reviewer-name">أشرف كمال</div><div class="stars">★★★★★</div></div></div></div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideNext()"><i class="fas fa-chevron-right"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slidePrev()"><i class="fas fa-chevron-left"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-lightbulb"></i> نصائح ومعلومات</div>
+      <h2 class="section-title reveal">اعرف أكثر عن <span class="gold">تكييفك</span></h2>
+      <p class="section-desc reveal">نصائح من خبرائنا تساعدك على الحفاظ على تكييفك لأطول فترة ممكنة</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1E88E5,#0B1F3A)"><i class="fas fa-wind blog-icon"></i><span class="blog-tag">نصيحة مهمة</span></div>
+        <div class="blog-body">
+          <div class="blog-title">ليه لازم تنظف التكييف بانتظام؟</div>
+          <p class="blog-excerpt">التكييف اللي مش بيتنظف بيتراكم فيه الغبار والجراثيم وده بيأثر على صحتك وبيزوّد فاتورة الكهرباء بنسبة تصل لـ 30%...</p>
+          <div class="blog-footer"><div class="blog-meta"><i class="fas fa-clock"></i> 3 دقائق قراءة</div><a href="#contact" class="blog-read">اقرأ أكثر <i class="fas fa-arrow-left"></i></a></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:.15s">
+        <div class="blog-img" style="background:linear-gradient(135deg,#C9A84C,#0B1F3A)"><i class="fas fa-magnifying-glass blog-icon"></i><span class="blog-tag">علامات تحذيرية</span></div>
+        <div class="blog-body">
+          <div class="blog-title">إزاي تعرف إن التكييف محتاج تنظيف؟</div>
+          <p class="blog-excerpt">لو التكييف بطّل يبرد كويس، بيطلع ريحة غريبة، صوته بقى عالي، أو فاتورتك ارتفعت — دي علامات تحتاج تنظيف فوري...</p>
+          <div class="blog-footer"><div class="blog-meta"><i class="fas fa-clock"></i> 4 دقائق قراءة</div><a href="#contact" class="blog-read">اقرأ أكثر <i class="fas fa-arrow-left"></i></a></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:.3s">
+        <div class="blog-img" style="background:linear-gradient(135deg,#EF4444,#0B1F3A)"><i class="fas fa-triangle-exclamation blog-icon"></i><span class="blog-tag">أخطاء شائعة</span></div>
+        <div class="blog-body">
+          <div class="blog-title">أخطاء بتبوّظ التكييف من غير ما تحس</div>
+          <p class="blog-excerpt">تغيير درجة الحرارة المتكرر، إغلاق الفتحات، أو إهمال الصيانة الدورية — أخطاء صغيرة بتكلفك كتير على المدى البعيد...</p>
+          <div class="blog-footer"><div class="blog-meta"><i class="fas fa-clock"></i> 5 دقائق قراءة</div><a href="#contact" class="blog-read">اقرأ أكثر <i class="fas fa-arrow-left"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-calendar-check"></i> احجز الآن</div>
+      <h2 class="section-title reveal">احجز خدمتك <span class="gold">الآن</span></h2>
+      <p class="section-desc reveal">املأ النموذج وسيتواصل معك أحد مختصينا خلال دقائق</p>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label"><i class="fas fa-user"></i> الاسم الكامل</label><input class="form-input" type="text" placeholder="أدخل اسمك الكريم" id="f-name"/></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-phone"></i> رقم الهاتف</label><input class="form-input" type="tel" placeholder="01X XXXX XXXX" id="f-phone"/></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-map-marker-alt"></i> المنطقة / الحي</label><input class="form-input" type="text" placeholder="مثال: القاهرة — مدينة نصر" id="f-location"/></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-concierge-bell"></i> نوع الخدمة</label><select class="form-select" id="f-service"><option value="">اختر الخدمة المطلوبة</option><option>تنظيف التكييف</option><option>صيانة دورية</option><option>إصلاح عطل</option><option>تركيب جهاز جديد</option><option>تعقيم وتطهير</option><option>عقد صيانة سنوي</option></select></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-snowflake"></i> عدد الأجهزة</label><select class="form-select" id="f-count"><option value="">حدد عدد الأجهزة</option><option>جهاز واحد</option><option>2 - 3 أجهزة</option><option>4 - 6 أجهزة</option><option>أكثر من 6 أجهزة</option></select></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-calendar"></i> الوقت المفضل</label><select class="form-select" id="f-time"><option value="">اختر الوقت المناسب</option><option>الصباح (8 ص - 12 ظ)</option><option>بعد الظهر (12 ظ - 4 م)</option><option>المساء (4 م - 8 م)</option><option>أي وقت مناسب</option></select></div>
+        <div class="form-group full"><label class="form-label"><i class="fas fa-comment"></i> ملاحظات إضافية (اختياري)</label><textarea class="form-textarea" placeholder="أي تفاصيل إضافية تودّ إخبارنا بها..." id="f-msg"></textarea></div>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> إرسال طلب الحجز</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal"><i class="fas fa-headset"></i> تواصل معنا</div>
+      <h2 class="section-title reveal">نحن هنا <span class="gold">لخدمتك</span></h2>
+      <p class="section-desc reveal">لا تتردد في التواصل معنا عبر أي قناة تفضلها، نرد خلال دقائق</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
+          <div><div class="contact-label">اتصل بنا مباشرة</div><div class="contact-value" style="direction:ltr;text-align:right"><a href="tel:01501584177" style="color:inherit;text-decoration:none">01501584177</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-label">البريد الإلكتروني</div><div class="contact-value"><a href="mailto:emperatorone2037@gmail.com" style="color:inherit;text-decoration:none">emperatorone2037@gmail.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-facebook-f"></i></div>
+          <div><div class="contact-label">صفحتنا على فيسبوك</div><div class="contact-value"><a href="https://www.facebook.com/share/1AG3hwYXe9/" target="_blank" style="color:var(--sky);text-decoration:none">Teh Best — Facebook <i class="fas fa-arrow-up-right-from-square" style="font-size:11px"></i></a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="contact-label">ساعات العمل</div><div class="contact-value">يومياً: 8 صباحاً – 10 مساءً</div></div>
+        </div>
+        <a href="https://wa.me/201501584177" class="whatsapp-btn" target="_blank">
+          <i class="fab fa-whatsapp" style="font-size:22px"></i> تواصل عبر واتساب الآن
+        </a>
+      </div>
+      <div class="map-container reveal-left">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.7!2d31.2357116!3d30.0444196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAyJzM5LjkiTiAzMcKwMTQnMDguNiJF!5e0!3m2!1sar!2seg!4v1234567890" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="موقعنا على الخريطة"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><div class="logo-crown"><i class="fas fa-crown"></i></div><div class="logo-text"><span class="logo-en">Teh Best</span><span class="logo-sub">AC CLEANING</span></div></a>
+        <p class="footer-tagline">خبراء تنظيف وصيانة التكييفات. نضمن لك هواء نقياً وتكييفاً يعمل بكفاءة قصوى على مدار العام.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/share/1AG3hwYXe9/" target="_blank" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-link" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/201501584177" target="_blank" class="social-link" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">خدماتنا</div>
+        <ul class="footer-links">
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> تنظيف التكييفات</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> الصيانة الدورية</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> تركيب التكييفات</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> إصلاح الأعطال</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> تعقيم وتطهير</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-left"></i> عقود الصيانة</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="#hero"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+          <li><a href="#offers"><i class="fas fa-chevron-left"></i> العروض</a></li>
+          <li><a href="#pricing"><i class="fas fa-chevron-left"></i> الأسعار</a></li>
+          <li><a href="#testimonials"><i class="fas fa-chevron-left"></i> آراء العملاء</a></li>
+          <li><a href="#blog"><i class="fas fa-chevron-left"></i> نصائح</a></li>
+          <li><a href="#booking"><i class="fas fa-chevron-left"></i> احجز موعداً</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">تواصل معنا</div>
+        <ul class="footer-links">
+          <li><a href="tel:01501584177"><i class="fas fa-phone"></i> 01501584177</a></li>
+          <li><a href="mailto:emperatorone2037@gmail.com"><i class="fas fa-envelope"></i> emperatorone2037@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/share/1AG3hwYXe9/" target="_blank"><i class="fab fa-facebook-f"></i> Teh Best — Facebook</a></li>
+          <li><a href="https://wa.me/201501584177" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <a href="#">Teh Best</a> لتنظيف التكييفات. جميع الحقوق محفوظة.</div>
+      <div class="footer-copy" style="display:flex;gap:18px">
+        <a href="#" style="color:rgba(255,255,255,.35);text-decoration:none">سياسة الخصوصية</a>
+        <a href="#" style="color:rgba(255,255,255,.35);text-decoration:none">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-msg"></span></div>
+
+<script>
+  // Navbar
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Particles
+  const pC = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div'); p.className = 'particle';
+    const s = Math.random() * 60 + 20;
+    p.style.cssText = `width:${s}px;height:${s}px;right:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    pC.appendChild(p);
+  }
+
+  // Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal,.reveal-left').forEach(r => obs.observe(r));
+
+  // Slider
+  const track = document.getElementById('sliderTrack');
+  const cards = track.querySelectorAll('.testimonial-card');
+  const dotsContainer = document.getElementById('sliderDots');
+  let current = 0;
+
+  function getPerView() { return window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3; }
+  let perView = getPerView();
+  const totalSlides = Math.ceil(cards.length / perView);
+
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  }
+
+  function updateSlider() {
+    perView = getPerView();
+    const cardW = cards[0].offsetWidth + 22;
+    track.style.transform = `translateX(${current * perView * cardW}px)`;
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function goTo(n) { current = Math.max(0, Math.min(n, totalSlides - 1)); updateSlider(); }
+  function slidePrev() { goTo(current - 1); }
+  function slideNext() { goTo(current + 1); }
+
+  window.addEventListener('resize', updateSlider);
+
+  let autoPlay = setInterval(() => { current = (current + 1) % totalSlides; updateSlider(); }, 4000);
+  track.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  track.parentElement.addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => { current = (current + 1) % totalSlides; updateSlider(); }, 4000);
+  });
+
+  let startX = 0;
+  track.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) diff > 0 ? slideNext() : slidePrev();
+  });
+
+  // Form
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const location = document.getElementById('f-location').value.trim();
+    const service = document.getElementById('f-service').value;
+    const count = document.getElementById('f-count').value;
+    const time = document.getElementById('f-time').value;
+    const msg = document.getElementById('f-msg').value.trim();
+
+    if (!name || !phone || !location || !service) { showToast('يرجى ملء جميع الحقول المطلوبة', 'error'); return; }
+    if (phone.length < 10) { showToast('يرجى إدخال رقم هاتف صحيح', 'error'); return; }
+
+    const text = `🌟 *طلب حجز جديد — Teh Best*
+
+👤 *الاسم:* ${name}
+📞 *الهاتف:* ${phone}
+📍 *المنطقة:* ${location}
+🔧 *الخدمة:* ${service}
+❄️ *عدد الأجهزة:* ${count || 'غير محدد'}
+🕐 *الوقت المفضل:* ${time || 'غير محدد'}
+💬 *ملاحظات:* ${msg || 'لا يوجد'}`;
+
+    const url = `https://wa.me/201501584177?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+
+    showToast('✅ جاري فتح واتساب لإتمام الطلب!');
+    document.querySelectorAll('.form-input,.form-select,.form-textarea').forEach(el => el.value = '');
+  }
+
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.style.background = type === 'error' ? 'linear-gradient(135deg,#EF4444,#DC2626)' : 'linear-gradient(135deg,#10B981,#059669)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  function scrollToBooking() { document.getElementById('booking').scrollIntoView({ behavior: 'smooth' }); }
+
+  // Counters
+  function animateCounters() {
+    document.querySelectorAll('.stat-num span').forEach(el => {
+      const target = parseInt(el.textContent); let c = 0; const step = target / 60;
+      const iv = setInterval(() => { c = Math.min(c + step, target); el.textContent = Math.round(c); if (c >= target) clearInterval(iv); }, 25);
+    });
+  }
+  const hObs = new IntersectionObserver(e => { if (e[0].isIntersecting) { animateCounters(); hObs.disconnect(); } }, { threshold: .5 });
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) hObs.observe(heroStats);
+</script>
+</body>
+</html>
